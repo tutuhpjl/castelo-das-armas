@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Oswald', system-ui, sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #c58b39;
+    outline-offset: 2px;
+  }
+}
+
+/* Texturas discretas em CSS (pedra, madeira, couro e pergaminho) — nunca interferem na leitura */
+.textura-pedra {
+  background-color: #171614;
+  background-image:
+    radial-gradient(rgba(197, 139, 57, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(239, 232, 218, 0.03) 1px, transparent 0),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0%, transparent 45%, rgba(0, 0, 0, 0.35) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 64px
+    );
+  background-size: 24px 24px, 36px 36px, 100% 100%, 64px 64px;
+  background-position: 0 0, 12px 12px, 0 0, 0 0;
+}
+
+.textura-madeira {
+  background-color: #4a3324;
+  background-image:
+    repeating-linear-gradient(
+      4deg,
+      rgba(23, 22, 20, 0.14) 0px,
+      rgba(23, 22, 20, 0.14) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      -2deg,
+      rgba(197, 139, 57, 0.05) 0px,
+      rgba(197, 139, 57, 0.05) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    linear-gradient(180deg, rgba(23, 22, 20, 0.35) 0%, rgba(74, 51, 36, 0.05) 50%, rgba(23, 22, 20, 0.45) 100%);
+}
+
+.textura-couro {
+  background-color: #3a2618;
+  background-image:
+    radial-gradient(circle at 2px 2px, rgba(138, 90, 53, 0.22) 1px, transparent 0),
+    radial-gradient(circle at 6px 6px, rgba(23, 22, 20, 0.28) 1px, transparent 0),
+    linear-gradient(145deg, rgba(138, 90, 53, 0.22) 0%, rgba(23, 22, 20, 0.45) 100%);
+  background-size: 8px 8px, 8px 8px, 100% 100%;
+}
+
+.textura-pergaminho {
+  background-color: #efe8da;
+  background-image:
+    radial-gradient(rgba(74, 51, 36, 0.04) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(239, 232, 218, 0) 20%, rgba(138, 90, 53, 0.06) 100%);
+  background-size: 20px 20px, 100% 100%;
+}
+
+.borda-latao-dupla {
+  box-shadow: inset 0 0 0 1px rgba(197, 139, 57, 0.28);
+}
+
+/* Animações leves e discretas */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressoSlide {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animar-entrada {
+  animation: fadeSlideUp 0.28s ease-out both;
+}
+
+.animar-progresso-slide {
+  animation: progressoSlide 4.5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animar-entrada {
+    animation: none;
+  }
+  .animar-progresso-slide {
+    animation: none;
+    width: 100%;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
